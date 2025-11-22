@@ -19,9 +19,9 @@
                 <span class="logo-icon">🌱</span> GreenFarm
             </div>
             <ul class="nav-links">
-                <li><a href="#" class="active">Overview</a></li>
-                <li><a href="planner.html">Action Plan</a></li>
                 <li><a href="settings.html">Profile</a></li>
+                <li><a href="dashboard.html" class="active">Overview</a></li>
+                <li><a href="planner.html">Action Plan</a></li>
             </ul>
         </nav>
 
@@ -30,8 +30,8 @@
             <header class="header">
                 <h1>Farm Dashboard</h1>
                 <div class="user-menu">
-                    <span>John's Farm</span>
-                    <div class="avatar">JF</div>
+                    <span id="user-name-display">My Farm</span>
+                    <div class="avatar" id="user-avatar">MF</div>
                 </div>
             </header>
 
@@ -39,17 +39,17 @@
                 <!-- Top Stats Cards -->
                 <div class="card stat-card">
                     <h3>Est. Emissions</h3>
-                    <div class="stat-value text-danger">12.5 t</div>
-                    <p class="stat-sub">CO2e / year</p>
+                    <div class="stat-value text-danger" id="stat-emissions">...</div>
+                    <p class="stat-sub">kg CO2e / season</p>
                 </div>
                 <div class="card stat-card">
                     <h3>Est. Costs</h3>
-                    <div class="stat-value text-warning">$4,200</div>
-                    <p class="stat-sub">USD / year</p>
+                    <div class="stat-value text-warning" id="stat-costs">...</div>
+                    <p class="stat-sub">USD / season</p>
                 </div>
                 <div class="card stat-card highlight">
                     <h3>Savings Potential</h3>
-                    <div class="stat-value text-success">$850</div>
+                    <div class="stat-value text-success" id="stat-savings">...</div>
                     <p class="stat-sub">If you take action</p>
                 </div>
 

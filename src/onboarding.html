@@ -3,131 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GreenFarm AI - Farm Profile</title>
+    <title>Welcome to GreenFarm</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/chat.css">
     <style>
-        /* Onboarding specific overrides */
         body {
-            background: linear-gradient(to bottom, #F1F8E9, #FAFAFA);
+            background-color: #F5F5F7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             min-height: 100vh;
         }
-        .form-container {
+        .onboarding-header {
+            text-align: center;
+            padding: 60px 20px 40px;
             max-width: 600px;
-            margin: 2rem auto;
-            padding: 2rem;
-            background: white;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
+        }
+        .onboarding-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.005em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #1D1D1F 0%, #424245 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .onboarding-header p {
+            font-size: 21px;
+            line-height: 1.4;
+            color: #86868B;
+            font-weight: 400;
+        }
+        .form-container {
+            width: 100%;
+            max-width: 520px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            margin-bottom: 60px;
         }
         .form-section {
-            margin-bottom: 2rem;
-            animation: fadeIn 0.5s ease-out;
+            margin-bottom: 32px;
         }
         .form-section h2 {
-            color: var(--color-primary);
-            margin-bottom: 0.5rem;
+            font-size: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1D1D1F;
         }
         .form-group {
-            margin-bottom: 1.5rem;
+            margin-bottom: 20px;
         }
         .form-group label {
             display: block;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--color-text-main);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #424245;
+        }
+        .actions button {
+            width: 100%;
+            padding: 18px;
+            font-size: 17px;
+            background: #0071E3; /* Apple Blue */
+        }
+        .actions button:hover {
+            background: #0077ED;
         }
         .helper-text {
-            font-size: 0.85rem;
-            color: var(--color-text-muted);
-            margin-top: 0.25rem;
-        }
-        .voice-helper {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-            color: var(--color-primary);
-            font-size: 0.9rem;
-            cursor: pointer;
+            margin-top: 6px;
+            font-size: 13px;
+            color: #86868B;
         }
     </style>
 </head>
 <body>
-    <header class="text-center mt-4 animate-fade-in">
-        <h1>🌱 GreenFarm AI</h1>
-        <p>Let's build your farm profile to find savings.</p>
+    <header class="onboarding-header animate-fade-in">
+        <h1>GreenFarm AI</h1>
+        <p>Smart, sustainable farming starts here.</p>
     </header>
 
-    <main class="container">
+    <main>
         <form id="farmProfileForm" class="form-container animate-fade-in">
-            <!-- Step 1: Location & Size -->
+            <!-- Section 1: Identity -->
             <div class="form-section">
-                <h2>1. About Your Farm</h2>
+                <h2>About You</h2>
                 
                 <div class="form-group">
-                    <label for="location">Region / Location</label>
-                    <input type="text" id="location" name="location" class="input-field" placeholder="e.g. Rift Valley, Kenya" required>
-                    <div class="helper-text">We use this for local weather and soil data.</div>
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" class="input-field" placeholder="John Appleseed" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="size">Farm Size (Acres)</label>
-                    <input type="number" id="size" name="size" class="input-field" placeholder="e.g. 5" required>
+                    <label for="location">Farm Location</label>
+                    <input type="text" id="location" name="location" class="input-field" placeholder="Region or City" required>
                 </div>
             </div>
 
-            <!-- Step 2: Crops & Activities -->
+            <!-- Section 2: Farm Details -->
             <div class="form-section">
-                <h2>2. What do you grow?</h2>
+                <h2>Farm Details</h2>
                 
+                <div class="form-group">
+                    <label for="size">Size (Acres)</label>
+                    <input type="number" id="size" name="size" class="input-field" placeholder="0" required>
+                </div>
+
                 <div class="form-group">
                     <label for="crops">Main Crops</label>
-                    <input type="text" id="crops" name="crops" class="input-field" placeholder="e.g. Maize, Beans, Coffee">
-                    <div class="helper-text">Separate multiple crops with commas.</div>
-                </div>
-
-                <div class="form-group">
-                    <label for="livestock">Livestock (Optional)</label>
-                    <input type="text" id="livestock" name="livestock" class="input-field" placeholder="e.g. 2 Cows, 5 Goats">
+                    <input type="text" id="crops" name="crops" class="input-field" placeholder="e.g. Apples, Corn">
                 </div>
             </div>
 
-            <!-- Step 3: Inputs -->
+            <!-- Section 3: Data -->
             <div class="form-section">
-                <h2>3. Farm Inputs</h2>
-                <p>Estimates are okay. This helps us calculate costs.</p>
+                <h2>Inputs Estimate</h2>
+                <p style="font-size:14px; color:#86868B; margin-bottom:16px;">Help us calculate your savings potential.</p>
 
                 <div class="form-group">
-                    <label for="fertilizer">Fertilizer Used (kg/season)</label>
-                    <input type="number" id="fertilizer" name="fertilizer" class="input-field" placeholder="e.g. 100">
+                    <label for="fertilizer">Fertilizer (kg/season)</label>
+                    <input type="number" id="fertilizer" name="fertilizer" class="input-field" placeholder="0">
                 </div>
 
                 <div class="form-group">
-                    <label for="fuel">Fuel Used (Liters/season)</label>
-                    <input type="number" id="fuel" name="fuel" class="input-field" placeholder="e.g. 50">
+                    <label for="fuel">Fuel (Liters/season)</label>
+                    <input type="number" id="fuel" name="fuel" class="input-field" placeholder="0">
                 </div>
             </div>
 
-            <div class="actions text-center mt-4">
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
-                    Analyze My Farm & Save Money
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">
+                    Create Farm Profile
                 </button>
             </div>
         </form>
     </main>
 
-    <!-- Chat Widget (Secondary) -->
+    <!-- Chat Widget -->
     <div class="chat-widget closed" id="chatWidget">
-        <div class="chat-header">
+        <div class="chat-header" style="background: #1D1D1F;">
             <span>GreenFarm Assistant</span>
             <button class="btn-close">&times;</button>
         </div>
         <div class="chat-messages" id="chatMessages">
-            <div class="msg ai">Hi! I can help you fill this out. Just tap the mic and say "I have 5 acres of maize".</div>
+            <div class="msg ai">Hello! I can help you fill this out. Tap the mic and tell me about your farm.</div>
         </div>
         <div class="chat-input-area">
             <input type="text" placeholder="Ask for help..." />
@@ -137,9 +163,8 @@
         </div>
     </div>
 
-    <!-- Floating Action Button -->
-    <button class="fab-mic" id="fabMic" aria-label="Start Voice Chat" title="Talk to AI Assistant">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <button class="fab-mic" id="fabMic" aria-label="Start Voice Chat" style="background: #0071E3;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
             <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
             <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
             <line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
@@ -150,7 +175,6 @@
     <script src="js/state.js"></script>
     <script src="js/chat.js"></script>
     <script>
-        // Page-specific logic for Onboarding
         document.addEventListener('DOMContentLoaded', () => {
             const form = document.getElementById('farmProfileForm');
             
@@ -158,6 +182,7 @@
                 e.preventDefault();
                 
                 const formData = {
+                    name: document.getElementById('name').value,
                     location: document.getElementById('location').value,
                     size: document.getElementById('size').value,
                     crops: document.getElementById('crops').value.split(',').map(s => s.trim()),
@@ -168,21 +193,17 @@
                 };
 
                 const btn = form.querySelector('button[type="submit"]');
-                btn.textContent = "Analyzing...";
+                const originalText = btn.textContent;
+                btn.textContent = "Creating Profile...";
                 btn.disabled = true;
 
                 try {
-                    // Save profile
                     await window.api.updateProfile(formData);
-                    
-                    // Trigger calculation
                     await window.api.calculateBaseline();
-
-                    // Redirect
                     window.location.href = 'dashboard.html';
                 } catch (err) {
                     console.error(err);
-                    btn.textContent = "Error. Try Again.";
+                    btn.textContent = "Try Again";
                     btn.disabled = false;
                 }
             });

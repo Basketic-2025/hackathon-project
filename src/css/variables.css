@@ -1,59 +1,58 @@
 :root {
-  /* Color Palette - Nature Inspired */
-  --color-primary: #2E7D32;      /* Deep Forest Green */
-  --color-primary-light: #4CAF50;
-  --color-primary-dark: #1B5E20;
-  --color-secondary: #81C784;    /* Soft Green */
+  /* Apple-inspired Palette */
+  --color-primary: #007AFF;      /* System Blue */
+  --color-primary-dark: #0056B3;
+  --color-success: #34C759;      /* System Green */
+  --color-warning: #FF9500;      /* System Orange */
+  --color-danger: #FF3B30;       /* System Red */
   
-  --color-accent: #FFB74D;       /* Warm Orange/Earth */
-  --color-accent-hover: #FFA726;
+  /* Backgrounds */
+  --color-bg-body: #F5F5F7;      /* Apple Light Grey Background */
+  --color-bg-card: rgba(255, 255, 255, 0.8); /* Translucent white */
+  --color-bg-input: #FFFFFF;
   
-  --color-bg-body: #F1F8E9;      /* Very light green-grey */
-  --color-bg-card: #FFFFFF;
-  --color-bg-input: #F5F5F5;
-  
-  --color-text-main: #263238;    /* Dark Blue-Grey */
-  --color-text-muted: #546E7A;
+  /* Text */
+  --color-text-main: #1D1D1F;    /* Almost Black */
+  --color-text-muted: #86868B;   /* Apple Grey */
   --color-text-light: #FFFFFF;
   
-  --color-danger: #E53935;
-  --color-success: #43A047;
-  --color-warning: #FB8C00;
-
-  /* Typography */
-  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-base: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.5rem;
-  --font-size-2xl: 2rem;
+  /* Typography - San Francisco / System Stack */
+  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 17px; /* Standard iOS body size */
+  --font-size-lg: 19px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 34px;
   
   /* Spacing */
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
   
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
-  --shadow-floating: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+  /* Shadows & Depth */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 24px rgba(0,0,0,0.12);
+  --shadow-floating: 0 20px 40px rgba(0,0,0,0.15);
   
-  /* BorderRadius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 1rem;
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;     /* Large iOS curves */
   --radius-full: 9999px;
   
   /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-normal: 300ms ease;
+  --transition-fast: 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-normal: 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  
+  /* Effects */
+  --backdrop-blur: blur(20px);
 }
 
 @media (prefers-color-scheme: dark) {
-  /* Optional Dark Mode overrides could go here in future */
+  /* Placeholder for future dark mode */
 }
-

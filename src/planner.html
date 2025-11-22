@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Plan - GreenFarm</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="brand">
+                <span class="logo-icon">🌱</span> GreenFarm
+            </div>
+            <ul class="nav-links">
+                <li><a href="settings.html">Profile</a></li>
+                <li><a href="dashboard.html">Overview</a></li>
+                <li><a href="planner.html" class="active">Action Plan</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="header">
+                <h1>Your Action Plan</h1>
+                <div class="user-menu">
+                    <span id="user-name-display">My Farm</span>
+                    <div class="avatar" id="user-avatar">MF</div>
+                </div>
+            </header>
+
+            <div class="grid-container animate-fade-in">
+                <!-- Progress Section -->
+                <div class="card wide">
+                    <div class="card-header">
+                        <h2>Progress</h2>
+                        <span class="text-muted">1 of 4 actions completed</span>
+                    </div>
+                    <div style="background: #E5E5EA; height: 12px; border-radius: 6px; margin-top: 16px; overflow: hidden;">
+                        <div style="width: 25%; background: var(--color-success); height: 100%;"></div>
+                    </div>
+                </div>
+
+                <!-- Action List -->
+                <div class="card wide">
+                    <h2>Current Tasks</h2>
+                    <div class="recommendation-list">
+                        
+                        <!-- Task 1 -->
+                        <div class="rec-item">
+                            <div class="rec-icon" style="background: rgba(52, 199, 89, 0.1); color: var(--color-success);">✓</div>
+                            <div class="rec-content" style="flex: 1;">
+                                <h4 style="text-decoration: line-through; color: var(--color-text-muted);">Complete Farm Profile</h4>
+                                <p>Initial setup completed.</p>
+                            </div>
+                            <span class="tag">Done</span>
+                        </div>
+
+                        <!-- Task 2 -->
+                        <div class="rec-item hover-float">
+                            <div class="rec-icon">🧪</div>
+                            <div class="rec-content" style="flex: 1;">
+                                <h4>Soil Test</h4>
+                                <p>Test soil pH to optimize fertilizer usage.</p>
+                                <div class="tags">
+                                    <span class="tag tag-save">Save $50</span>
+                                </div>
+                            </div>
+                            <button class="btn-sm btn-outline">Mark Done</button>
+                        </div>
+
+                        <!-- Task 3 -->
+                        <div class="rec-item hover-float">
+                            <div class="rec-icon">🚜</div>
+                            <div class="rec-content" style="flex: 1;">
+                                <h4>Optimize Tractor Route</h4>
+                                <p>Reduce idling time to save fuel.</p>
+                                <div class="tags">
+                                    <span class="tag tag-win">Win-Win</span>
+                                </div>
+                            </div>
+                            <button class="btn-sm btn-outline">Mark Done</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Chat Widget -->
+    <div class="chat-widget closed" id="chatWidget">
+        <div class="chat-header" style="background: #1D1D1F;">
+            <span>GreenFarm Assistant</span>
+            <button class="btn-close">&times;</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="msg ai">Need help with your plan? Ask me anything!</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" placeholder="Ask something..." />
+            <button class="btn-mic" aria-label="Voice Input">
+                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <button class="fab-mic" id="fabMic" aria-label="Start Voice Chat" style="background: #0071E3;">
+         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </button>
+
+    <script src="js/api.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>
