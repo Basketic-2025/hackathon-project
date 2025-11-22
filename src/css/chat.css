@@ -1,0 +1,113 @@
+/* Floating Chat Widget */
+.chat-widget {
+  position: fixed;
+  bottom: 100px;
+  right: 2rem;
+  width: 350px;
+  height: 500px;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-floating);
+  display: flex;
+  flex-direction: column;
+  z-index: 99;
+  overflow: hidden;
+  transform-origin: bottom right;
+  transition: all var(--transition-normal);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.chat-widget.closed {
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chat-header {
+  background: var(--color-primary);
+  color: white;
+  padding: var(--space-md);
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: var(--space-md);
+  overflow-y: auto;
+  background: #FAFAFA;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.msg {
+  max-width: 80%;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  position: relative;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.msg.ai {
+  background: white;
+  border: 1px solid #E0E0E0;
+  align-self: flex-start;
+  border-bottom-left-radius: 0;
+}
+
+.msg.user {
+  background: var(--color-primary-light);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 0;
+}
+
+.chat-input-area {
+  padding: var(--space-sm);
+  border-top: 1px solid #E0E0E0;
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  background: white;
+}
+
+.chat-input-area input {
+  flex: 1;
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+  border-radius: var(--radius-full);
+  outline: none;
+}
+
+.chat-input-area input:focus {
+  border-color: var(--color-primary);
+}
+
+.btn-mic.pulsing {
+  animation: pulse-ring 2s infinite;
+}
+
+/* Mobile Chat */
+@media (max-width: 480px) {
+  .chat-widget {
+    width: 100%;
+    height: 100%;
+    bottom: 0;
+    right: 0;
+    border-radius: 0;
+  }
+}
+

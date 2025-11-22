@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenFarm AI - Farm Profile</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <style>
+        /* Onboarding specific overrides */
+        body {
+            background: linear-gradient(to bottom, #F1F8E9, #FAFAFA);
+            min-height: 100vh;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+        .form-section {
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .form-section h2 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-main);
+        }
+        .helper-text {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin-top: 0.25rem;
+        }
+        .voice-helper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            color: var(--color-primary);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header class="text-center mt-4 animate-fade-in">
+        <h1>🌱 GreenFarm AI</h1>
+        <p>Let's build your farm profile to find savings.</p>
+    </header>
+
+    <main class="container">
+        <form id="farmProfileForm" class="form-container animate-fade-in">
+            <!-- Step 1: Location & Size -->
+            <div class="form-section">
+                <h2>1. About Your Farm</h2>
+                
+                <div class="form-group">
+                    <label for="location">Region / Location</label>
+                    <input type="text" id="location" name="location" class="input-field" placeholder="e.g. Rift Valley, Kenya" required>
+                    <div class="helper-text">We use this for local weather and soil data.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="size">Farm Size (Acres)</label>
+                    <input type="number" id="size" name="size" class="input-field" placeholder="e.g. 5" required>
+                </div>
+            </div>
+
+            <!-- Step 2: Crops & Activities -->
+            <div class="form-section">
+                <h2>2. What do you grow?</h2>
+                
+                <div class="form-group">
+                    <label for="crops">Main Crops</label>
+                    <input type="text" id="crops" name="crops" class="input-field" placeholder="e.g. Maize, Beans, Coffee">
+                    <div class="helper-text">Separate multiple crops with commas.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="livestock">Livestock (Optional)</label>
+                    <input type="text" id="livestock" name="livestock" class="input-field" placeholder="e.g. 2 Cows, 5 Goats">
+                </div>
+            </div>
+
+            <!-- Step 3: Inputs -->
+            <div class="form-section">
+                <h2>3. Farm Inputs</h2>
+                <p>Estimates are okay. This helps us calculate costs.</p>
+
+                <div class="form-group">
+                    <label for="fertilizer">Fertilizer Used (kg/season)</label>
+                    <input type="number" id="fertilizer" name="fertilizer" class="input-field" placeholder="e.g. 100">
+                </div>
+
+                <div class="form-group">
+                    <label for="fuel">Fuel Used (Liters/season)</label>
+                    <input type="number" id="fuel" name="fuel" class="input-field" placeholder="e.g. 50">
+                </div>
+            </div>
+
+            <div class="actions text-center mt-4">
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                    Analyze My Farm & Save Money
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Chat Widget (Secondary) -->
+    <div class="chat-widget closed" id="chatWidget">
+        <div class="chat-header">
+            <span>GreenFarm Assistant</span>
+            <button class="btn-close">&times;</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="msg ai">Hi! I can help you fill this out. Just tap the mic and say "I have 5 acres of maize".</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" placeholder="Ask for help..." />
+            <button class="btn-mic" aria-label="Voice Input">
+                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="fab-mic" id="fabMic" aria-label="Start Voice Chat" title="Talk to AI Assistant">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+    </button>
+
+    <script src="js/api.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/chat.js"></script>
+    <script>
+        // Page-specific logic for Onboarding
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('farmProfileForm');
+            
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const formData = {
+                    location: document.getElementById('location').value,
+                    size: document.getElementById('size').value,
+                    crops: document.getElementById('crops').value.split(',').map(s => s.trim()),
+                    inputs: {
+                        fertilizer: document.getElementById('fertilizer').value,
+                        fuel: document.getElementById('fuel').value
+                    }
+                };
+
+                const btn = form.querySelector('button[type="submit"]');
+                btn.textContent = "Analyzing...";
+                btn.disabled = true;
+
+                try {
+                    // Save profile
+                    await window.api.updateProfile(formData);
+                    
+                    // Trigger calculation
+                    await window.api.calculateBaseline();
+
+                    // Redirect
+                    window.location.href = 'dashboard.html';
+                } catch (err) {
+                    console.error(err);
+                    btn.textContent = "Error. Try Again.";
+                    btn.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

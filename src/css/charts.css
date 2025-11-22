@@ -1,0 +1,71 @@
+/* Simple CSS Bar Chart */
+.chart-placeholder {
+  width: 100%;
+  padding: var(--space-md) 0;
+}
+
+.bar-chart-simple {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.bar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.bar-label {
+  width: 80px;
+  font-size: var(--font-size-sm);
+  text-align: right;
+  color: var(--color-text-muted);
+}
+
+.bar-track {
+  flex: 1;
+  height: 12px;
+  background: #F1F1F1;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  width: 0; /* Starts at 0 for animation */
+  animation: growBar 1s ease-out forwards;
+  /* --target-width is set inline in HTML */
+}
+
+.bar-value {
+  width: 40px;
+  font-size: var(--font-size-xs);
+  font-weight: bold;
+  color: var(--color-text-main);
+}
+
+/* Donut/Pie placeholder (CSS conic gradient) */
+.chart-donut {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--color-primary) 0% 60%, 
+    var(--color-accent) 60% 85%, 
+    #E0E0E0 85% 100%
+  );
+  margin: 0 auto;
+  position: relative;
+}
+
+.chart-donut::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  background: white;
+  border-radius: 50%;
+}
+

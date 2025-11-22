@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KICKSPIRE | Move Different</title>
+    <meta name="description" content="Premium streetwear and sneakers for the modern mover.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. VARIABLES & RESET --- */
+        :root {
+            --bg-dark: #050505;
+            --bg-card: #121212;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent: #ccff00; /* Hyper Lime */
+            --accent-hover: #b3e600;
+            --border: rgba(255, 255, 255, 0.1);
+            
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+
+            --container: 1280px;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --spacing-section: 120px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+        /* --- 2. UTILITIES & LAYOUT --- */
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: var(--spacing-section) 0;
+        }
+
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        .grid { display: grid; gap: 24px; }
+        
+        .text-accent { color: var(--accent); }
+        .text-display { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; line-height: 0.9; }
+
+        /* --- 3. ANIMATION CLASSES --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- 4. NAVIGATION & MARQUEE --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .marquee {
+            background: var(--accent);
+            color: var(--bg-dark);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 8px 0;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: scroll 20s linear infinite;
+        }
+        
+        .marquee:hover .marquee-content { animation-play-state: paused; }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .navbar {
+            padding: 20px 24px;
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Mobile Menu specific */
+        .hamburger { display: none; flex-direction: column; gap: 6px; }
+        .hamburger span { width: 24px; height: 2px; background: white; transition: 0.3s; }
+
+        /* --- 5. HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-top: 100px; /* account for nav */
+        }
+
+        .hero-bg-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(204,255,0,0.15) 0%, rgba(5,5,5,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 8rem);
+            margin-bottom: 24px;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 400px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-dark);
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(204, 255, 0, 0.3);
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border);
+            margin-left: 16px;
+            color: white;
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Parallax Image Container */
+        .hero-visual {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45vw;
+            max-width: 700px;
+            z-index: 1;
+            transition: transform 0.1s ease-out; /* Smooth parallax */
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translate(-50%, 0);}
+            40% {transform: translate(-50%, -10px);}
+            60% {transform: translate(-50%, -5px);}
+        }
+
+        /* --- 6. FEATURES --- */
+        .features-strip {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 40px 0;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            text-align: center;
+        }
+        .feature-item h4 { font-weight: 600; margin-bottom: 8px; }
+        .feature-item p { font-size: 0.9rem; color: var(--text-muted); }
+        .feature-item:hover { transform: translateY(-5px); transition: var(--transition); }
+
+        /* --- 7. PRODUCT GRID --- */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 60px;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .product-image {
+            height: 300px;
+            width: 100%;
+            background: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 24px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .product-category {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price { font-weight: 600; color: var(--accent); font-size: 1.1rem; }
+
+        .add-btn {
+            opacity: 0;
+            transform: translateX(10px);
+            transition: var(--transition);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .product-card:hover .add-btn {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* --- 8. COLLECTIONS (SCROLL) --- */
+        .collections-wrapper {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 24px;
+            padding-bottom: 20px;
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .collections-wrapper::-webkit-scrollbar { display: none; }
+
+        .collection-card {
+            flex: 0 0 80vw; /* Mobile first */
+            height: 60vh;
+            position: relative;
+            scroll-snap-align: center;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        @media(min-width: 768px) {
+            .collection-card { flex: 0 0 40vw; }
+        }
+
+        .collection-card img {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s ease;
+        }
+
+        .collection-card:hover img { transform: scale(1.05); }
+
+        .collection-overlay {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            padding: 40px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+        }
+
+        /* --- 9. STORY SECTION --- */
+        .story-split {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        @media(min-width: 992px) {
+            .story-split { grid-template-columns: 1fr 1fr; gap: 80px; }
+        }
+
+        .story-visual {
+            height: 500px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* --- 10. EMAIL CAPTURE --- */
+        .newsletter {
+            background: var(--accent);
+            color: var(--bg-dark);
+            text-align: center;
+            border-radius: 16px;
+        }
+        
+        .newsletter h2 { color: var(--bg-dark); margin-bottom: 16px; }
+        
+        .input-group {
+            display: flex;
+            max-width: 400px;
+            margin: 24px auto 0;
+            border-bottom: 2px solid var(--bg-dark);
+        }
+
+        .input-group input {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 16px;
+            color: var(--bg-dark);
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .input-group input::placeholder { color: rgba(5,5,5,0.6); }
+
+        .input-group button {
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 0 16px;
+            transition: opacity 0.3s;
+        }
+        .input-group button:hover { opacity: 0.7; }
+
+        /* --- 11. FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 80px 0 40px;
+            margin-top: 80px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        .footer-col h5 { margin-bottom: 24px; font-weight: 700; color: white; }
+        .footer-col a { display: block; color: var(--text-muted); margin-bottom: 12px; font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--accent); }
+
+        /* --- RESPONSIVE NAV --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0; right: 0;
+                height: 100vh;
+                width: 70%;
+                background: var(--bg-card);
+                flex-direction: column;
+                padding: 100px 40px;
+                transform: translateX(100%);
+                transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            .nav-links.active { transform: translateX(0); }
+            .hamburger { display: flex; z-index: 1001; }
+            
+            /* Hamburger animation */
+            .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+        }
+
+        /* --- REDUCED MOTION --- */
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-content { animation: none; }
+            .hero-visual { transition: none; }
+            * { transition: none !important; animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="marquee">
+            <div class="marquee-content">
+                Free Shipping Over $100 · 24h Delivery in Major Cities · New Drop Every Friday · Limited Edition Collabs · &nbsp;
+                Free Shipping Over $100 · 24h Delivery in Major Cities · New Drop Every Friday · Limited Edition Collabs · &nbsp;
+            </div>
+            <div class="marquee-content" aria-hidden="true">
+                Free Shipping Over $100 · 24h Delivery in Major Cities · New Drop Every Friday · Limited Edition Collabs · &nbsp;
+                Free Shipping Over $100 · 24h Delivery in Major Cities · New Drop Every Friday · Limited Edition Collabs · &nbsp;
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <a href="#" class="logo">KICKSPIRE.</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#products">Shop</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#story">Story</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg-glow"></div>
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1 class="hero-title text-display">Step Into<br><span class="text-accent">The Future.</span></h1>
+                <p class="hero-subtitle">Engineered for those who move different. The ultimate fusion of street aesthetics and performance tech.</p>
+                <div class="cta-group">
+                    <a href="#products" class="btn btn-primary">Shop Drop</a>
+                    <a href="#collections" class="btn btn-secondary">Explore</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual" id="heroVisual">
+                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=1000&auto=format&fit=crop" alt="Floating Hero Shoe" style="filter: drop-shadow(0 20px 50px rgba(0,0,0,0.5)); transform: rotate(-15deg);">
+            </div>
+        </div>
+        <div class="scroll-indicator">Scroll to explore ↓</div>
+    </section>
+
+    <div class="features-strip">
+        <div class="container">
+            <div class="features-grid reveal">
+                <div class="feature-item">
+                    <h4>⚡ Engineered Comfort</h4>
+                    <p>Cloud-foam styling</p>
+                </div>
+                <div class="feature-item">
+                    <h4>♻️ Recycled Materials</h4>
+                    <p>100% Ocean plastic</p>
+                </div>
+                <div class="feature-item">
+                    <h4>↺ 30-Day Returns</h4>
+                    <p>No questions asked</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🌍 Worldwide Ship</h4>
+                    <p>Tracking included</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section id="products" class="section-padding">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title text-display">The <span class="text-accent">Drop</span></h2>
+                    <a href="#" style="border-bottom: 1px solid white;">View All</a>
+                </div>
+
+                <div class="product-grid">
+                    <article class="product-card reveal">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=600&q=80" alt="Apex Runner">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Apex Runner V2</h3>
+                            <p class="product-category">Performance Run</p>
+                            <div class="product-footer">
+                                <span class="price">$180</span>
+                                <button class="add-btn">Add to Cart →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card reveal">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=600&q=80" alt="Street King">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Street King OG</h3>
+                            <p class="product-category">Lifestyle</p>
+                            <div class="product-footer">
+                                <span class="price">$145</span>
+                                <button class="add-btn">Add to Cart →</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card reveal">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80" alt="Cyber Hi">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Cyber Hi-Top</h3>
+                            <p class="product-category">Limited Edition</p>
+                            <div class="product-footer">
+                                <span class="price">$220</span>
+                                <button class="add-btn">Add to Cart →</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="collections" class="section-padding" style="padding-right: 0;">
+            <div class="container">
+                <h2 class="section-title text-display reveal" style="margin-bottom: 40px;">Collections</h2>
+            </div>
+            <div class="collections-wrapper reveal">
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1514989940723-e8e4cfba8426?auto=format&fit=crop&w=1000&q=80" alt="Urban Essentials">
+                    <div class="collection-overlay">
+                        <h3 class="text-display" style="font-size: 2rem;">Urban Essentials</h3>
+                        <p>Daily drivers for the concrete jungle.</p>
+                    </div>
+                </div>
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=1000&q=80" alt="Performance">
+                    <div class="collection-overlay">
+                        <h3 class="text-display" style="font-size: 2rem;">Pro Performance</h3>
+                        <p>Break records, not your ankles.</p>
+                    </div>
+                </div>
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1552346154-21d32cc405f5?auto=format&fit=crop&w=1000&q=80" alt="Night Ops">
+                    <div class="collection-overlay">
+                        <h3 class="text-display" style="font-size: 2rem;">Night Ops</h3>
+                        <p>Reflective gear for after dark.</p>
+                    </div>
+                </div>
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=1000&q=80" alt="Trail Blazers">
+                    <div class="collection-overlay">
+                        <h3 class="text-display" style="font-size: 2rem;">Trail Blazers</h3>
+                        <p>Conquer any terrain.</p>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1579338559194-a162d19bf842?auto=format&fit=crop&w=1000&q=80" alt="Court Kings">
+                    <div class="collection-overlay">
+                        <h3 class="text-display" style="font-size: 2rem;">Court Kings</h3>
+                        <p>Dominate the game.</p>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=1000&q=80" alt="Street Style">
+                    <div class="collection-overlay">
+                        <h3 class="text-display" style="font-size: 2rem;">Street Style</h3>
+                        <p>Express your unique look.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="story" class="section-padding">
+            <div class="container">
+                <div class="story-split">
+                    <div class="reveal">
+                        <h2 class="section-title text-display">Not Just <br>A <span class="text-accent">Sneaker.</span></h2>
+                        <p style="margin: 24px 0; color: var(--text-muted); font-size: 1.1rem;">
+                            Born in the digital age, KICKSPIRE bridges the gap between high-fashion aesthetics and athletic performance. We believe in sustainable drops, zero waste, and maximum impact.
+                        </p>
+                        <a href="#" class="btn btn-secondary" style="margin-left:0;">Read Our Story</a>
+                    </div>
+                    <div class="story-visual reveal">
+                        <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=800&q=80" alt="Brand Story" style="width:100%; height:100%;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container reveal">
+            <div class="newsletter section-padding">
+                <h2 class="text-display" style="font-size: 2.5rem;">Don't Take The L.</h2>
+                <p>Join the drop list. No spam, only heat.</p>
+                <form class="input-group" onsubmit="event.preventDefault(); alert('Welcome to the club.');">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5 class="text-display">KICKSPIRE.</h5>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Move Different.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Shop</h5>
+                    <a href="#">New Arrivals</a>
+                    <a href="#">Best Sellers</a>
+                    <a href="#">Accessories</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Support</h5>
+                    <a href="#">Help Center</a>
+                    <a href="#">Returns</a>
+                    <a href="#">Shipping</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Social</h5>
+                    <a href="#">Instagram</a>
+                    <a href="#">TikTok</a>
+                    <a href="#">Twitter/X</a>
+                </div>
+            </div>
+            <div style="text-align: center; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--border); padding-top: 24px;">
+                © 2025 KICKSPIRE. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* --- 1. SCROLL REVEAL ANIMATION --- */
+        // Uses IntersectionObserver for high performance scroll effects
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: Stop observing once revealed
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        /* --- 2. HERO PARALLAX (Mouse Move) --- */
+        // Only run on desktop for performance
+        const hero = document.querySelector('.hero');
+        const heroVisual = document.getElementById('heroVisual');
+        
+        if (window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches) {
+            hero.addEventListener('mousemove', (e) => {
+                const x = (window.innerWidth - e.pageX * 2) / 100;
+                const y = (window.innerHeight - e.pageY * 2) / 100;
+                
+                // Apply subtle movement
+                heroVisual.style.transform = `translateY(-50%) translate(${x * 2}px, ${y * 2}px) rotate(-15deg)`;
+            });
+            
+            // Reset on leave
+            hero.addEventListener('mouseleave', () => {
+                heroVisual.style.transform = `translateY(-50%) rotate(-15deg)`;
+            });
+        }
+
+        /* --- 3. MOBILE MENU TOGGLE --- */
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const links = document.querySelectorAll('.nav-links li');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        /* --- 4. SMOOTH SCROLLING FOR ANCHOR LINKS --- */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenFarm AI - Dashboard</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/charts.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar / Nav (Mobile friendly) -->
+        <nav class="sidebar">
+            <div class="brand">
+                <span class="logo-icon">🌱</span> GreenFarm
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Overview</a></li>
+                <li><a href="planner.html">Action Plan</a></li>
+                <li><a href="settings.html">Profile</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Farm Dashboard</h1>
+                <div class="user-menu">
+                    <span>John's Farm</span>
+                    <div class="avatar">JF</div>
+                </div>
+            </header>
+
+            <div class="grid-container animate-fade-in">
+                <!-- Top Stats Cards -->
+                <div class="card stat-card">
+                    <h3>Est. Emissions</h3>
+                    <div class="stat-value text-danger">12.5 t</div>
+                    <p class="stat-sub">CO2e / year</p>
+                </div>
+                <div class="card stat-card">
+                    <h3>Est. Costs</h3>
+                    <div class="stat-value text-warning">$4,200</div>
+                    <p class="stat-sub">USD / year</p>
+                </div>
+                <div class="card stat-card highlight">
+                    <h3>Savings Potential</h3>
+                    <div class="stat-value text-success">$850</div>
+                    <p class="stat-sub">If you take action</p>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="card chart-card wide">
+                    <div class="card-header">
+                        <h2>Emission Hotspots</h2>
+                        <button class="btn-text">See Details</button>
+                    </div>
+                    <div class="chart-placeholder" id="emissionsChart">
+                        <!-- CSS Charts will be rendered here -->
+                        <div class="bar-chart-simple">
+                            <div class="bar-group">
+                                <div class="bar-label">Fertilizer</div>
+                                <div class="bar-track"><div class="bar-fill" style="--target-width: 60%; background-color: #E53935;"></div></div>
+                                <div class="bar-value">60%</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-label">Fuel</div>
+                                <div class="bar-track"><div class="bar-fill" style="--target-width: 25%; background-color: #FB8C00;"></div></div>
+                                <div class="bar-value">25%</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar-label">Livestock</div>
+                                <div class="bar-track"><div class="bar-fill" style="--target-width: 15%; background-color: #43A047;"></div></div>
+                                <div class="bar-value">15%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="card recommendations-card wide">
+                    <h2>Top Recommendations</h2>
+                    <div class="recommendation-list">
+                        <!-- Rec Item 1 -->
+                        <div class="rec-item hover-float">
+                            <div class="rec-icon">💰</div>
+                            <div class="rec-content">
+                                <h4>Switch to precision fertilizer</h4>
+                                <p>Reduce waste by applying only near roots.</p>
+                                <div class="tags">
+                                    <span class="tag tag-win">Win-Win</span>
+                                    <span class="tag tag-save">Save $200</span>
+                                </div>
+                            </div>
+                            <button class="btn-sm btn-outline">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Chat Widget -->
+    <div class="chat-widget closed" id="chatWidget">
+        <div class="chat-header">
+            <span>GreenFarm Assistant</span>
+            <button class="btn-close">&times;</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="msg ai">Hello! Ask me how to save money on fertilizer.</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" placeholder="Ask something..." />
+            <button class="btn-mic pulsing" aria-label="Voice Input">
+                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Action Button (Launcher) -->
+    <button class="fab-mic" id="fabMic" aria-label="Start Voice Chat">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+    </button>
+
+    <script src="js/api.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>
